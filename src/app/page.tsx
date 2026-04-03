@@ -9,7 +9,8 @@ import { signOut } from 'firebase/auth';
 
 const HomePage = () => {
   const [user, loadingUser] = useAuthState(auth);
-  const [churchData, loadingChurchData] = useDocumentData(user ? doc(db, 'churches', user.uid) : undefined);
+  const churchDocRef = user ? doc(db, 'churches', user.uid) : null;
+  const [churchData, loadingChurchData] = useDocumentData(churchDocRef);
 
   const handleSignOut = async () => {
     await signOut(auth);
