@@ -1,7 +1,7 @@
 'use server';
 
 import { z } from 'zod';
-import { firestore } from './firebase'; // Assuming you have a firebase config file
+import { firestore } from '../firebase'; // Assuming you have a firebase config file
 
 const schema = z.object({
   name: z.string().min(1),
